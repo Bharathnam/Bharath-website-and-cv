@@ -1,0 +1,176 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage{cvstyle}
+
+% Uncomment to drop the one-line summaries under each paper:
+% \showsummariesfalse
+
+\hypersetup{pdftitle={Bharath Namboothiry -- CV}, pdfauthor={Bharath Namboothiry}}
+
+\begin{document}
+
+\cvheaderstack{Bharath Namboothiry}
+  {Email: \href{mailto:namboo@upenn.edu}{namboo@upenn.edu}}
+  {Web: \href{https://namboothiry.com}{namboothiry.com}}
+  {}
+
+%======================================================================
+\section{Education}
+\begin{entries}
+  \entry{University of Pennsylvania}{Philadelphia, PA}
+        {Ph.D. -- Computer and Information Science; Advisor: Prof.\ Pratyush Mishra}{2024 -- Present}
+  \entrytwo{Stanford University}{Stanford, CA}
+        {M.S. -- Computer Science (Theory Specialization); GPA: 4.00/4.00}{Class of 2024}
+        {B.S. -- Mathematics (Minor: South Asian Studies); GPA: 3.97/4.00}{Class of 2023}
+\end{entries}
+
+%======================================================================
+\section{Research Interests}
+{\small My research lets people verify computations they rely on but cannot check for themselves, confirming each result
+with a short proof instead of trusting whoever produced it. I design such specialized proof systems for database queries, elections, distributed systems, and more. Additionally, I make the primitives beneath them faster and more secure under minimal post-quantum assumptions.}
+
+%======================================================================
+\section{Publications and Projects}
+\publegend{$^\dagger$Equal contribution. \quad $^\ddagger$Authors listed in alphabetical order.}
+\pubgroup{Peer-Reviewed Conference Papers}
+\begin{publist}[series=pubs]
+  \pub[pub:haechi]{Jiwon Kim, Michael Naehrig, \me, Olivier Pereira, and Josh Benaloh}
+      {Haechi: Simple Commitment-based Keyless In-person Verifiable Elections}
+      {USENIX Security 2027 (36th USENIX Security Symposium), to appear. \href{https://eprint.iacr.org/2026/613}{ePrint 2026/613}.}
+      {Keyless in-person verifiable elections from vector commitments. Shrinks the public record of a 1M-voter election
+       from $\sim$115\,GB (ElectionGuard) to under 1\,GB; includes a lattice-based post-quantum instantiation.}
+
+\end{publist}
+\pubgroup{Under Submission}
+\begin{publist}[resume=pubs]
+  \pub[pub:tt]{\me$^\dagger$, Alireza Shirzad$^\dagger$, Spencer Solit, Ryan Marcus, and Pratyush Mishra}
+      {TruthTable: A Verifiable Query Engine}
+      {Under review at IEEE S\&P 2027. \href{https://eprint.iacr.org/2026/1260}{ePrint 2026/1260}%
+       \vlink{https://github.com/arkworks-rs/truth-table}{Rust code}. Presented at ZKProof~8 and SeQureDB 2026.}
+      {Pairs polynomial proofs for relational operators with a query planner that minimizes proving time.
+       Proves 17 of 22 TPC-H queries. On a million-row database, verification takes tens of milliseconds on average.}
+
+  \pub[pub:vcr]{Anubhav Baweja, Pratyush Mishra, Tushar Mopuri, and \me$^\ddagger$}
+      {Vector Commit-and-Reduce Schemes}
+      {Under review at Eurocrypt 2027. \href{https://eprint.iacr.org/2026/2790}{ePrint 2026/2790}.}
+      {Generalizes vector commitments. For hash-based SNARKs built on the Bolt code, the construction halves proof
+       size and cuts the number of hashes the verifier computes by two-thirds.}
+
+\end{publist}
+\pubgroup{Peer-Reviewed Workshop Papers}
+\begin{publist}[resume=pubs]
+  \pub[pub:hasp]{\me, David Durham, Christoph Dobraunig, and Michael LeMay}
+      {Cryptographic Memory Tagging: Towards Stateless Integrity}
+      {HASP 2024 (13th International Workshop on Hardware and Architectural Support for Security and Privacy),
+       pp.\ 50--58. \href{https://doi.org/10.1145/3696843.3696845}{DOI}.}
+      {Stateless memory tagging for Intel's C3: recovers a pointer's 4-bit tag by trial unmasking and an entropy test,
+       removing in-memory tag storage. Evaluated on SPEC CPU2017.}
+
+\end{publist}
+\pubgroup{Preprints}
+\begin{publist}[resume=pubs]
+  \pub[pub:rfc]{\me}
+      {Revealable Functional Commitments: How to Partially Reveal a Secret Function}
+      {Cryptology ePrint Archive, \href{https://eprint.iacr.org/2023/1250}{Paper 2023/1250}.}
+      {Commit to a secret function, prove its evaluations, and reveal chosen parts of it in zero knowledge, for
+       accountability of algorithms such as bail decisions and credit scoring.}
+\end{publist}
+\pubgroup{Manuscripts in Preparation}
+\begin{publist}[resume=pubs]
+  \draft[pub:electabuzz]{\me, Jiwon Kim, Alireza Shirzad, and Josh Benaloh}
+        {\emph{Electabuzz}: efficient in-person hash-based elections}
+        {}
+  \draft[pub:yali]{Jiwon Kim$^\dagger$, \me$^\dagger$, Alireza Shirzad$^\dagger$, and Josh Benaloh}
+        {\emph{Yali}: scalable keyless verifiable ranked-choice (IRV) voting via polynomial IOPs}
+        {}
+  \draft{Alireza Shirzad, \me, Ryan Marcus, and Pratyush Mishra}
+        {TruthTable++: Verifiable white-box string operations for query engines}
+        {}
+  \draft{\me\ and Alireza Shirzad}
+        {Statistically undetectable backdoors and model provenance for convolutional networks}
+        {}
+\end{publist}
+
+%======================================================================
+\section{Research Experience}
+\begin{entries}
+  \entry{Microsoft Research, Cryptography Group}{Redmond, WA}
+        {Research Intern -- Mentors: Josh Benaloh and Greg Zaverucha}{Summer 2026}
+  \begin{details}
+    \item Verifiable elections: completed Haechi~\ref{pub:haechi}; initiated Yali~\ref{pub:yali} (ranked-choice voting) and
+          Electabuzz~\ref{pub:electabuzz} (hash-only, post-quantum).
+    \item Encrypted Spaces: formalized \emph{authenticated spaces} (security model, generic construction, lower bound) and
+          built provable range queries over its authenticated key-value store.
+  \end{details}
+
+  \entry{Intel Labs}{Hillsboro, OR}
+        {Graduate Research Intern, Cryptography -- Mentor: Michael LeMay}{January -- August 2024}
+  \begin{details}
+    \item Designed and evaluated cryptographic memory tagging for C3 (Cryptographic Capability Computing) under
+          DARPA HARDEN; first-author HASP '24 paper~\ref{pub:hasp}.
+  \end{details}
+
+  \entry{Stanford Theory Group}{Stanford, CA}
+        {Student Researcher -- Mentors: Dan Boneh, Moses Charikar, and Li-Yang Tan}{Summers 2021, 2022}
+  \begin{details}
+    \item Applied Cryptography Group with Prof.\ Dan Boneh (CURIS 2022): introduced revealable functional commitments
+          (solo-author preprint~\ref{pub:rfc}).
+    \item Complexity and graph theory with Prof.\ Li-Yang Tan and Prof.\ Moses Charikar (CURIS 2021).
+  \end{details}
+\end{entries}
+
+%======================================================================
+\section{Talks}
+\begin{entries}
+  \item \textbf{TruthTable: A Verifiable Query Engine}
+  \begin{details}
+    \dated{Microsoft Research Cryptography Talk Series, Redmond, WA%
+           \vlink{https://www.microsoft.com/en-us/research/video/truthtable-a-verifiable-query-engine/}{video}}{July 2026}
+    \dated{Stanford Security Seminar, Stanford, CA%
+           \vlink{https://stanford.zoom.us/rec/share/QW7FFqpN2UVsLzimYr1KKhYKtkagJE0Zx6yS-ojko5fA4zCCqdaJAsiOMXBgmkn8.eDrz5XiPC0rDbZPK}{video}}{May 2026}
+    \dated{ZKProof 8, Rome, Italy%
+           \vlink{https://www.youtube.com/watch?v=gECEl1r4A1g}{video}}{May 2026}
+  \end{details}
+  \item \textbf{Cryptographic Memory Tagging: Towards Stateless Integrity}
+  \begin{details}
+    \dated{HASP 2024 (co-located with MICRO 2024), Austin, TX%
+           \vlink{https://www.haspworkshop.org/2024/slides/Session\%203-3.pdf}{slides}}{November 2024}
+  \end{details}
+\end{entries}
+
+%======================================================================
+\section{Teaching Assistant Experience}
+\begin{entries}
+  \headline{University of Pennsylvania}{Philadelphia, PA}
+  \begin{details}
+    \dated{CIS 5560: Cryptography}{Spring 2025, Spring 2026}
+  \end{details}
+  \headline{Stanford University}{Stanford, CA}
+  \begin{details}
+    \dated{CS 161: Design and Analysis of Algorithms}{Winter 2023, Spring 2023, Fall 2023}
+    \dated{CS 251: Blockchain Technologies}{Fall 2022}
+  \end{details}
+\end{entries}
+
+%======================================================================
+\section{Other Experience}
+\begin{entries}
+  \entry{Stanford University}{Stanford, CA}
+        {Residential Advisor}{September 2021 -- June 2023}
+  \begin{details}
+    \item Co-taught a first-year discussion course, tutored undergraduates in calculus, and coordinated emergency
+          support for residents.
+  \end{details}
+  \entry{Intel Corporation}{Hillsboro, OR}
+        {Platforms and Systems Intern}{Summer 2020}
+  \begin{details}
+    \item Automated thermal design-of-experiments for mobile PC platforms (Python, FloScript), cutting experiment time
+          from days to minutes.
+  \end{details}
+  \entry{Lighthaven Capital Management}{San Francisco, CA}
+        {Software Engineering and Equity Research Intern}{January 2020 -- September 2020}
+  \begin{details}
+    \item Built Python stock-screening and visualization tools; directed university interns in equity research.
+  \end{details}
+\end{entries}
+
+\end{document}

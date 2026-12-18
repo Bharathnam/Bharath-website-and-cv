@@ -1,0 +1,131 @@
+% cvstyle.sty -- layout for Bharath Namboothiry's CV
+% Small-caps ruled section headings, bold/italic two-line entries with
+% right-aligned locations and dates, numbered publication list.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvstyle}[2026/11/20 CV layout]
+
+\RequirePackage[letterpaper, margin=0.5in]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[english]{babel}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+
+% ---------- Section headings ----------
+\titleformat{\section}
+  {\large\scshape\raggedright}{}{0em}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+% ---------- Toggles ----------
+% One-line summaries under each paper. Set \showsummariesfalse in cv.tex
+% to get a plain publication list.
+\newif\ifshowsummaries
+\showsummariestrue
+
+% ---------- Header ----------
+% \cvheader{Name}{left line 1}{right line 1}{left line 2}{right line 2}
+\newcommand{\cvheader}[5]{%
+  {\LARGE\bfseries #1}\par\vspace{1pt}
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    #2 & #3 \\
+    #4 & #5 \\
+  \end{tabular*}\par\vspace{-4pt}
+}
+
+% \cvheaderstack{Name}{line 1}{line 2}{line 3}: name on the left,
+% contact lines stacked and right-aligned.
+\newcommand{\cvheaderstack}[4]{%
+  \noindent
+  \begin{minipage}[c]{0.5\textwidth}{\LARGE\bfseries #1}\end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.5\textwidth}\raggedleft #2\\ #3\if\relax\detokenize{#4}\relax\else\\ #4\fi\end{minipage}%
+  \par\vspace{-2pt}
+}
+
+% ---------- Entry lists ----------
+% Top-level list of entries (bullet = filled circle).
+\newenvironment{entries}
+  {\begin{itemize}[leftmargin=0.15in, label=\textbullet, itemsep=1pt, topsep=1pt, parsep=0pt]}
+  {\end{itemize}}
+
+% Second-level list (bullet = open circle), small text.
+\newenvironment{details}
+  {\begin{itemize}[leftmargin=0.2in, label=$\circ$, itemsep=0pt, topsep=0pt, parsep=0pt]\small}
+  {\end{itemize}}
+
+% \entry{Organization}{Location}{Role / degree}{Dates}
+\newcommand{\entry}[4]{%
+  \item
+  \begin{tabular*}{\dimexpr\textwidth-0.15in\relax}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}%
+}
+
+% \entrytwo{Organization}{Location}{Line 1}{Date 1}{Line 2}{Date 2}
+% Same as \entry, with a second italic line (e.g., two degrees, one school).
+\newcommand{\entrytwo}[6]{%
+  \item
+  \begin{tabular*}{\dimexpr\textwidth-0.15in\relax}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+    \textit{\small #5} & \textit{\small #6} \\
+  \end{tabular*}%
+}
+
+% \headline{Bold title}{Right-aligned text}: one-line top-level entry.
+\newcommand{\headline}[2]{\item \textbf{#1}\hfill #2}
+
+% \dated{Text}{Date}: second-level item with right-aligned italic date.
+\newcommand{\dated}[2]{\item #1\hfill\textit{#2}}
+
+% ---------- Publications ----------
+\newcommand{\me}{\textbf{Bharath Namboothiry}}
+
+\newenvironment{publist}[1][]
+  {\begin{enumerate}[label={[\arabic*]}, leftmargin=2.0em, labelsep=0.5em,
+     align=left, itemsep=3pt, topsep=2pt, parsep=0pt, #1]\small}
+  {\end{enumerate}}
+
+% \pub[label]{Authors}{Title}{Venue and notes (italic)}{Summary (optional, toggled)}
+% The optional label lets other sections cite the entry with \ref{label}.
+\newcommand{\pub}[5][]{%
+  \item\if\relax\detokenize{#1}\relax\else\label{#1}\fi
+  #2. ``\textbf{#3}''. \textit{#4}%
+  \ifshowsummaries\if\relax\detokenize{#5}\relax\else
+    \\{\color{black!72}#5}%
+  \fi\fi
+}
+
+% \draft[label]{Authors}{Working title or description}{Summary (optional, toggled)}
+\newcommand{\draft}[4][]{%
+  \item\if\relax\detokenize{#1}\relax\else\label{#1}\fi
+  #2. #3.%
+  \ifshowsummaries\if\relax\detokenize{#4}\relax\else
+    \\{\color{black!72}#4}%
+  \fi\fi
+}
+
+% \pubgroup{Heading}: small italic sub-heading inside the Publications section.
+\newcommand{\pubgroup}[1]{\par\vspace{3pt}{\small\textit{#1}}\par\vspace{-1pt}}
+
+% \publegend{text}: one-line key for authorship symbols.
+\newcommand{\publegend}[1]{{\footnotesize\color{black!72}#1}\par}
+
+% \vlink{url}{label}: visible bracketed link, e.g. [video] or [slides].
+\definecolor{linkblue}{rgb}{0.10,0.25,0.55}
+% Web links in dark blue so readers can see what is clickable;
+% internal references ([3] etc.) stay black.
+\hypersetup{colorlinks=true, urlcolor=linkblue, linkcolor=black}
+\newcommand{\vlink}[2]{\ \href{#1}{\textcolor{linkblue}{[#2]}}}
+
+\endinput
